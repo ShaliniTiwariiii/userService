@@ -1,17 +1,18 @@
 package org.example.userservice.models;
 
-import jakarta.persistence.EnumType;
-import jakarta.persistence.Enumerated;
-import jakarta.persistence.ManyToMany;
+import jakarta.persistence.*;
+import lombok.Getter;
+import lombok.Setter;
 
 import java.util.Date;
-
-public class Session extends BaseModel{
+@Entity
+@Getter
+@Setter
+public class Session extends BaseModel {
     private String token;
-    private Date expiration;
-    @ManyToMany
-    private User user ;
+    private Date expiringAt;
+    @ManyToOne
+    private User user;
     @Enumerated(EnumType.ORDINAL)
     private SessionStatus sessionStatus;
-
 }
